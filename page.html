@@ -1,194 +1,550 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Friday 4 December 2026 — The World in One Day</title>
 <style>
-@font-face{font-family:Gloock;src:url(fonts/Gloock-Regular.ttf)}
-@font-face{font-family:Lora;src:url(fonts/Lora-Regular.ttf)}
-@font-face{font-family:Lora;font-weight:bold;src:url(fonts/Lora-Bold.ttf)}
-@font-face{font-family:Lora;font-style:italic;src:url(fonts/Lora-Italic.ttf)}
-@font-face{font-family:ISans;src:url(fonts/InstrumentSans-Regular.ttf)}
-@font-face{font-family:ISans;font-weight:bold;src:url(fonts/InstrumentSans-Bold.ttf)}
-*{margin:0;padding:0;box-sizing:border-box}
-body{width:1024px;height:1024px;background:#f7f2e7;color:#191713;font-family:Lora,serif;overflow:hidden}
-.page{width:1024px;height:1024px;padding:8px 12px 5px;display:flex;flex-direction:column}
-.mast{border-bottom:3px double #191713;padding-bottom:6px;display:flex;justify-content:space-between;align-items:flex-end}
-.mast h1{font-family:Gloock,serif;font-size:44px;letter-spacing:.5px;line-height:1}
-.mast .date{font-family:Gloock,serif;font-size:20px;color:#9c1f1f;text-align:right;line-height:1.15}
-.mast .sub{font-family:ISans,sans-serif;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#4a4438;margin-top:4px}
-.stats{display:flex;border-bottom:1px solid #191713}
-.stat{flex:1;text-align:center;padding:6px 2px 5px;border-right:1px solid #c9c0ab}
-.stat:last-child{border-right:none}
-.stat b{display:block;font-family:Gloock,serif;font-size:17px;color:#9c1f1f}
-.stat span{font-family:ISans,sans-serif;font-size:7.4px;letter-spacing:.6px;text-transform:uppercase;color:#4a4438}
-.regions{display:flex;gap:4px;padding:4px 0;border-bottom:1px solid #191713;font-family:ISans,sans-serif;font-size:8px;font-weight:bold;letter-spacing:.5px}
-.regions div{flex:1;text-align:center;background:#e9e1cd;padding:3.5px 0;border-radius:2px}
-.heroes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px 0 5px}
-.hero{border:1.5px solid #191713;padding:6px 9px;display:flex;gap:9px}
-.hero .art{width:126px;flex:none}
-.hero h2{font-family:Gloock,serif;font-size:18.5px;line-height:1.13;margin:2px 0 4px}
-.hero p{font-size:9.4px;line-height:1.38}
-.kick{font-family:ISans,sans-serif;font-size:7.5px;font-weight:bold;letter-spacing:1.2px;color:#9c1f1f;text-transform:uppercase}
-.meta{font-family:ISans,sans-serif;font-size:6.8px;color:#5a5344;margin-top:3px}
-.lab{display:inline-block;font-weight:bold;color:#fff;background:#9c1f1f;padding:0 4px;border-radius:2px;letter-spacing:.5px}
-.lab.f{background:#1e4d7a}.lab.s{background:#7a5a12}.lab.c{background:#6b3a7a}
-.sect{font-family:ISans,sans-serif;font-size:9px;font-weight:bold;letter-spacing:1.6px;text-transform:uppercase;border-top:2px solid #191713;border-bottom:1px solid #191713;padding:3px 0;margin-bottom:4px;display:flex;justify-content:space-between}
-.cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
-.card{border:1px solid #b8ad92;background:#fffdf6;padding:4.5px 7px 4px;position:relative}
-.card h3{font-family:Lora,serif;font-weight:bold;font-size:11.4px;line-height:1.16;margin:1px 0 3px;padding-right:52px}
-.card p{font-size:8.4px;line-height:1.24}
-.num{position:absolute;top:0;left:0;background:#191713;color:#f7f2e7;font-family:Gloock,serif;font-size:11px;width:17px;height:17px;text-align:center;line-height:17px}
-.card .body{margin-left:15px}
-.chip{position:absolute;top:3px;right:4px;font-family:ISans,sans-serif;font-size:6.3px;font-weight:bold;background:#f2d492;border:1px solid #a07d1e;padding:0 3px;border-radius:2px}
-.chip.fri{background:#bfe3c2;border-color:#2e7d32}
-.card .meta{font-size:6.4px;margin-top:2px}
-.card svg.ic{float:right;margin:1px 0 2px 4px}
-.lower{display:flex;gap:7px;margin-top:4px}
-.mapbox{width:392px;flex:none;border:1.5px solid #191713;background:#eef3f6;padding:4px 6px}
-.mapbox .t{font-family:ISans,sans-serif;font-size:7.5px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase}
-.briefs{flex:1;border:1.5px solid #191713;background:#fffdf6;padding:4px 7px}
-.briefs .t{font-family:ISans,sans-serif;font-size:7.5px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;border-bottom:1px solid #c9c0ab;padding-bottom:2px;margin-bottom:3px}
-.bcols{display:flex;gap:10px}
-.bcol{flex:1}
-.brief{font-family:ISans,sans-serif;font-size:7.9px;line-height:1.32;white-space:nowrap;overflow:hidden}
-.brief b{color:#9c1f1f}
-.brief i{color:#5a5344;font-style:normal}
-.dc{margin-top:4px;border:1.5px solid #9c1f1f;background:#fdf0ec;padding:4px 8px;display:flex;gap:8px;align-items:center}
-.dc .t{font-family:Gloock,serif;font-size:12px;color:#9c1f1f;white-space:nowrap}
-.dc p{font-family:ISans,sans-serif;font-size:7.4px;line-height:1.35}
-.foot{display:flex;justify-content:space-between;font-family:ISans,sans-serif;font-size:7px;color:#5a5344;padding-top:3px;border-top:1px solid #191713;margin-top:4px}
-</style></head><body><div class="page">
+  @font-face { font-family: "Gloock"; src: url("fonts/Gloock-Regular.ttf"); }
+  @font-face { font-family: "Lora"; src: url("fonts/Lora-Regular.ttf"); }
+  @font-face { font-family: "Lora"; src: url("fonts/Lora-Bold.ttf"); font-weight: bold; }
+  @font-face { font-family: "Lora"; src: url("fonts/Lora-Italic.ttf"); font-style: italic; }
+  @font-face { font-family: "InstrumentSans"; src: url("fonts/InstrumentSans-Regular.ttf"); }
+  @font-face { font-family: "InstrumentSans"; src: url("fonts/InstrumentSans-Bold.ttf"); font-weight: bold; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #e9e2d0; }
+  .page {
+    width: 1024px; height: 1024px; padding: 10px;
+    background: #f6f0e2; color: #1c1c1c;
+    font-family: "InstrumentSans", sans-serif;
+    display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+  }
+  /* ---------- masthead ---------- */
+  .masthead {
+    background: #14213d; color: #f6f0e2; height: 76px; flex: none;
+    padding: 8px 14px 6px; position: relative;
+  }
+  .mast-top { display: flex; justify-content: space-between; align-items: baseline; }
+  .mast-name { font-size: 12px; font-weight: bold; letter-spacing: 3.5px; }
+  .mast-count { font-size: 10px; letter-spacing: 1.6px; color: #d8cfae; }
+  .mast-date { font-family: "Gloock", serif; font-size: 41px; line-height: 1.12; margin-top: 2px; }
+  .mast-rule { position: absolute; left: 14px; right: 14px; bottom: 6px; border-top: 1px solid #b3232a; }
+  /* ---------- strap ---------- */
+  .strap {
+    background: #b3232a; color: #fff; height: 22px; flex: none;
+    font-size: 12.5px; font-weight: bold; letter-spacing: .3px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .strap span.sep { opacity: .65; font-weight: normal; }
+  /* ---------- numbers strip ---------- */
+  .numbers {
+    height: 44px; flex: none; border: 1.5px solid #14213d; background: #fbf7ec;
+    display: flex; align-items: stretch;
+  }
+  .numbers .ntitle {
+    background: #14213d; color: #f6f0e2; font-size: 9.5px; font-weight: bold;
+    letter-spacing: 1.2px; writing-mode: vertical-rl; transform: rotate(180deg);
+    display: flex; align-items: center; justify-content: center; padding: 2px 0; width: 22px; flex: none;
+  }
+  .numbers .nrow { display: flex; flex: 1; }
+  .numbers .ncell { flex: 1; text-align: center; padding: 3px 2px 2px; border-left: 1px solid #d9d0b8; }
+  .numbers .ncell:first-child { border-left: none; }
+  .numbers .nbig { font-family: "Lora", serif; font-weight: bold; font-size: 21px; line-height: 1.05; color: #14213d; }
+  .numbers .nbig.red { color: #b3232a; }
+  .numbers .nlab { font-size: 8.5px; letter-spacing: .4px; color: #444; margin-top: 1px; }
+  /* ---------- heroes ---------- */
+  .heroes { display: flex; gap: 7px; height: 228px; flex: none; }
+  .hero {
+    width: 330px; background: #fbf7ec; border: 1.5px solid #14213d;
+    padding: 6px 8px 5px; display: flex; flex-direction: column; position: relative;
+  }
+  .hero svg.scene { width: 100%; height: 70px; display: block; }
+  .num {
+    position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%;
+    background: #b3232a; color: #fff; font-weight: bold; font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .kicker { font-size: 9.5px; font-weight: bold; letter-spacing: 1.6px; color: #b3232a; margin-top: 5px; }
+  .hero h2 { font-family: "Lora", serif; font-weight: bold; font-size: 19px; line-height: 1.16; margin-top: 2px; }
+  .hero .sum { font-size: 10.5px; line-height: 1.32; margin-top: 3px; color: #262626; }
+  .hero .why { font-size: 10px; line-height: 1.3; margin-top: 4px; color: #14213d; }
+  .hero .why b { letter-spacing: .6px; }
+  .meta { margin-top: auto; display: flex; justify-content: space-between; align-items: center; padding-top: 4px; border-top: 1px solid #ddd2b8; }
+  .src { font-size: 8.5px; font-weight: bold; letter-spacing: 1px; color: #555; }
+  .chip { font-size: 8.5px; font-weight: bold; letter-spacing: .8px; padding: 2px 7px; border-radius: 8px; color: #fff; background: #14213d; }
+  .chip.confirmed { background: #1e6b4f; }
+  .chip.claim { background: #b3232a; }
+  .chip.today { background: #b7791f; }
+  .chip.thu { background: #6b6250; }
+  /* ---------- timeline ---------- */
+  .timeline {
+    height: 22px; flex: none; background: #14213d; color: #f6f0e2;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
+    font-size: 9.5px; letter-spacing: .3px; white-space: nowrap;
+  }
+  .timeline b { color: #e8a13a; letter-spacing: 1px; font-size: 9px; }
+  .timeline .dia { color: #b3232a; font-size: 8px; }
+  /* ---------- cards ---------- */
+  .cards { display: flex; gap: 6px; height: 139px; flex: none; }
+  .card {
+    width: 196px; background: #fbf7ec; border: 1.2px solid #14213d;
+    padding: 5px 6px 4px; display: flex; flex-direction: column; position: relative;
+  }
+  .card svg.scene { width: 100%; height: 30px; display: block; }
+  .card .num { width: 16px; height: 16px; font-size: 10px; top: 3px; left: 3px; }
+  .card .kicker { font-size: 8.5px; margin-top: 4px; letter-spacing: 1.2px; }
+  .card h3 { font-family: "Lora", serif; font-weight: bold; font-size: 13px; line-height: 1.16; margin-top: 1px; }
+  .card .sum { font-size: 9.5px; line-height: 1.28; margin-top: 2px; color: #262626; }
+  .card .src { font-size: 8px; }
+  .card .chip { font-size: 7.5px; padding: 1.5px 6px; }
+  /* ---------- bottom ---------- */
+  .bottom { display: flex; gap: 8px; height: 224px; flex: none; }
+  .mapbox { width: 356px; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 7px 4px; display: flex; flex-direction: column; }
+  .mapbox h4, .briefs h4 { font-size: 10px; font-weight: bold; letter-spacing: 1.4px; color: #14213d; }
+  .mapbox h4 span, .briefs h4 span { color: #b3232a; }
+  .mapbox svg { width: 100%; height: 186px; display: block; margin-top: 3px; }
+  .mapcap { font-size: 8.5px; color: #555; margin-top: auto; text-align: center; letter-spacing: .4px; }
+  .briefs { flex: 1; border: 1.5px solid #14213d; background: #fbf7ec; padding: 5px 8px 4px; }
+  .bcols { display: flex; gap: 10px; margin-top: 4px; }
+  .bcol { flex: 1; }
+  .brief { font-size: 9.5px; line-height: 1.22; padding: 1.2px 0; border-bottom: 1px dotted #d9d0b8; }
+  .brief:last-child { border-bottom: none; }
+  .brief .bn { font-weight: bold; color: #b3232a; }
+  .brief .br { font-weight: bold; letter-spacing: .4px; }
+  .brief .bs { color: #666; font-size: 9px; }
+  .brief .btag { font-weight: bold; color: #b3232a; font-size: 8.5px; letter-spacing: .5px; }
+  /* ---------- date check + footer ---------- */
+  .datecheck {
+    height: 36px; flex: none; border: 1.5px solid #b3232a; background: #fdf3ec;
+    padding: 4px 8px; font-size: 9.5px; line-height: 1.35;
+  }
+  .datecheck b { color: #b3232a; letter-spacing: .6px; }
+  .footer {
+    height: 36px; flex: none; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    font-size: 8px; line-height: 1.3; color: #444; border-top: 1.5px solid #14213d; padding-top: 3px;
+  }
+  .footer .legend b { color: #14213d; }
+</style>
+</head>
+<body>
+<div class="page">
 
-<div class="mast"><div><h1>THE WORLD IN ONE DAY</h1><div class="sub">48 sourced stories &middot; 11 regions &middot; every story labelled &amp; dated</div></div>
-<div class="date">FRIDAY<br>4 DECEMBER 2026</div></div>
+  <!-- MASTHEAD -->
+  <div class="masthead">
+    <div class="mast-top">
+      <div class="mast-name">THE WORLD IN ONE DAY</div>
+      <div class="mast-count">38 SOURCED STORIES · ALL 6 CONTINENTS · ALL TIMES UTC</div>
+    </div>
+    <div class="mast-date">Friday 4 December 2026</div>
+    <div class="mast-rule"></div>
+  </div>
 
-<div class="stats">
-<div class="stat"><b>$52,530</b><span>Bitcoin &minus;11.9%</span></div>
-<div class="stat"><b>61,610</b><span>Nikkei +1.6%</span></div>
-<div class="stat"><b>5,366</b><span>Nepal flood toll</span></div>
-<div class="stat"><b>+3.6&deg;C</b><span>El Ni&ntilde;o Dec&ndash;Feb</span></div>
-<div class="stat"><b>500</b><span>Gaza troops / 60 days</span></div>
-<div class="stat"><b>5&ndash;3</b><span>Sindarov&ndash;Gukesh</span></div>
-<div class="stat"><b>177&ndash;65</b><span>Rajya Sabha vote</span></div>
-<div class="stat"><b>$2.8B</b><span>Famine funding gap</span></div>
+  <!-- STRAP -->
+  <div class="strap">
+    <span>US jobs fall 6,000</span><span class="sep">·</span>
+    <span>Kyiv mourns 13, toll 14</span><span class="sep">·</span>
+    <span>Kim home at dawn</span><span class="sep">·</span>
+    <span>Hormuz mine claim</span><span class="sep">·</span>
+    <span>Italy strike</span><span class="sep">·</span>
+    <span>Papua 62 dead</span>
+  </div>
+
+  <!-- NUMBERS -->
+  <div class="numbers">
+    <div class="ntitle">FRIDAY IN NUMBERS</div>
+    <div class="nrow">
+      <div class="ncell"><div class="nbig red">−6,000</div><div class="nlab">US NOV PAYROLLS (BLS)</div></div>
+      <div class="ncell"><div class="nbig">4.0%</div><div class="nlab">US JOBLESS RATE</div></div>
+      <div class="ncell"><div class="nbig">14</div><div class="nlab">KYIV TOLL, FRI UPDATE</div></div>
+      <div class="ncell"><div class="nbig">62</div><div class="nlab">PAPUA TOLL (POLICE)</div></div>
+      <div class="ncell"><div class="nbig red">−5.01%</div><div class="nlab">KOSPI CLOSE</div></div>
+      <div class="ncell"><div class="nbig">40–41°C</div><div class="nlab">W. SYDNEY PEAK (BOM)</div></div>
+    </div>
+  </div>
+
+  <!-- HEROES -->
+  <div class="heroes">
+    <div class="hero">
+      <div class="num">1</div>
+      <svg class="scene" viewBox="0 0 330 82" preserveAspectRatio="none">
+        <rect width="330" height="82" fill="#1b2c52"/>
+        <rect x="8" y="34" width="26" height="48" fill="#0e1830"/>
+        <rect x="38" y="22" width="20" height="60" fill="#122242"/>
+        <rect x="62" y="40" width="30" height="42" fill="#0e1830"/>
+        <rect x="96" y="16" width="18" height="66" fill="#16294e"/>
+        <rect x="118" y="30" width="24" height="52" fill="#0e1830"/>
+        <rect x="146" y="24" width="16" height="58" fill="#122242"/>
+        <g fill="#e8c96a">
+          <rect x="13" y="40" width="4" height="5"/><rect x="22" y="50" width="4" height="5"/>
+          <rect x="44" y="30" width="4" height="5"/><rect x="44" y="44" width="4" height="5"/>
+          <rect x="70" y="48" width="4" height="5"/><rect x="82" y="56" width="4" height="5"/>
+          <rect x="101" y="24" width="4" height="5"/><rect x="101" y="38" width="4" height="5"/>
+          <rect x="124" y="38" width="4" height="5"/><rect x="151" y="32" width="4" height="5"/>
+        </g>
+        <g fill="#b3232a">
+          <rect x="196" y="18" width="16" height="52"/>
+          <rect x="222" y="30" width="16" height="40"/>
+          <rect x="248" y="42" width="16" height="28"/>
+          <rect x="274" y="54" width="16" height="16"/>
+        </g>
+        <polyline points="190,14 216,26 242,38 268,50 300,64" fill="none" stroke="#f2f2f2" stroke-width="3"/>
+        <polygon points="300,64 288,62 296,52" fill="#f2f2f2"/>
+        <rect x="0" y="80" width="330" height="2" fill="#0a1226"/>
+      </svg>
+      <div class="kicker">UNITED STATES · JOBS REPORT</div>
+      <h2>US jobs fall 6,000 in November as hiring stalls</h2>
+      <div class="sum">Payrolls shrank 6,000 in November against forecasts of +90,000; joblessness held at 4.0% and earlier gains were cut by 78,000.</div>
+      <div class="why"><b>WHY IT MATTERS —</b> A shrinking payroll before the Fed's 9 Dec decision flips rate bets toward a hike.</div>
+      <div class="meta"><span class="src">BLS · REUTERS</span><span class="chip">OFFICIAL</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="num">2</div>
+      <svg class="scene" viewBox="0 0 330 82" preserveAspectRatio="none">
+        <rect width="330" height="82" fill="#141a2e"/>
+        <rect x="10" y="36" width="30" height="46" fill="#0a0f1f"/>
+        <rect x="46" y="26" width="22" height="56" fill="#0d1327"/>
+        <rect x="72" y="42" width="34" height="40" fill="#0a0f1f"/>
+        <rect x="220" y="30" width="26" height="52" fill="#0d1327"/>
+        <rect x="252" y="40" width="32" height="42" fill="#0a0f1f"/>
+        <rect x="290" y="24" width="20" height="58" fill="#0d1327"/>
+        <g fill="#e8c96a" opacity=".85">
+          <rect x="18" y="44" width="4" height="5"/><rect x="54" y="36" width="4" height="5"/>
+          <rect x="84" y="50" width="4" height="5"/><rect x="230" y="40" width="4" height="5"/>
+          <rect x="262" y="48" width="4" height="5"/><rect x="297" y="34" width="4" height="5"/>
+        </g>
+        <rect x="160" y="8" width="3" height="58" fill="#cfd6e4"/>
+        <rect x="163" y="8" width="52" height="15" fill="#2f6fb2"/>
+        <rect x="163" y="23" width="52" height="15" fill="#e8c33a"/>
+        <g>
+          <rect x="120" y="68" width="5" height="10" fill="#e8e2d0"/>
+          <ellipse cx="122.5" cy="65" rx="2.6" ry="4" fill="#f0a832"/>
+          <rect x="150" y="70" width="5" height="8" fill="#e8e2d0"/>
+          <ellipse cx="152.5" cy="67" rx="2.6" ry="4" fill="#f0a832"/>
+          <rect x="180" y="68" width="5" height="10" fill="#e8e2d0"/>
+          <ellipse cx="182.5" cy="65" rx="2.6" ry="4" fill="#f0a832"/>
+        </g>
+        <rect x="0" y="80" width="330" height="2" fill="#05080f"/>
+      </svg>
+      <div class="kicker">UKRAINE · DAY OF MOURNING</div>
+      <h2>Kyiv mourns its dead as strike toll rises to 14</h2>
+      <div class="sum">Flags flew at half-mast on Friday for 13 civilians killed in Russian strikes on 2–3 December; prosecutors later put the toll at 14.</div>
+      <div class="why"><b>WHY IT MATTERS —</b> Zelenskyy is pressing Washington to release 60 Patriot interceptors as air defences thin.</div>
+      <div class="meta"><span class="src">AP · REUTERS</span><span class="chip confirmed">CONFIRMED</span></div>
+    </div>
+
+    <div class="hero">
+      <div class="num">3</div>
+      <svg class="scene" viewBox="0 0 330 82" preserveAspectRatio="none">
+        <rect width="330" height="82" fill="#f2c14e"/>
+        <rect width="330" height="40" fill="#e8833a" opacity=".55"/>
+        <circle cx="262" cy="34" r="15" fill="#f7e08a"/>
+        <polygon points="0,82 60,30 120,82" fill="#5a6b4f"/>
+        <polygon points="80,82 150,22 220,82" fill="#46573c"/>
+        <polygon points="200,82 270,34 330,82" fill="#5a6b4f"/>
+        <rect x="0" y="70" width="330" height="12" fill="#3a3a3a"/>
+        <rect x="30" y="52" width="170" height="18" rx="4" fill="#2e6b46"/>
+        <rect x="30" y="52" width="170" height="5" rx="2" fill="#24553a"/>
+        <g fill="#f7e08a">
+          <rect x="40" y="58" width="12" height="7"/><rect x="58" y="58" width="12" height="7"/>
+          <rect x="76" y="58" width="12" height="7"/><rect x="94" y="58" width="12" height="7"/>
+          <rect x="112" y="58" width="12" height="7"/><rect x="130" y="58" width="12" height="7"/>
+          <rect x="148" y="58" width="12" height="7"/><rect x="166" y="58" width="12" height="7"/>
+        </g>
+        <rect x="200" y="56" width="26" height="14" rx="3" fill="#24553a"/>
+        <circle cx="52" cy="72" r="5" fill="#1c1c1c"/><circle cx="92" cy="72" r="5" fill="#1c1c1c"/>
+        <circle cx="140" cy="72" r="5" fill="#1c1c1c"/><circle cx="180" cy="72" r="5" fill="#1c1c1c"/>
+        <circle cx="212" cy="72" r="5" fill="#1c1c1c"/>
+      </svg>
+      <div class="kicker">NORTH KOREA · STATE VISIT</div>
+      <h2>Kim Jong Un home at dawn after landmark China visit</h2>
+      <div class="sum">Kim's train crossed back at dawn Friday after talks with Xi in Beijing and a Tianjin port tour — Pyongyang's first state visit to China since 1982.</div>
+      <div class="why"><b>WHY IT MATTERS —</b> KCNA says ties reached a "new higher stage" as the two neighbours draw closer.</div>
+      <div class="meta"><span class="src">KCNA · REUTERS</span><span class="chip confirmed">CONFIRMED</span></div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <span><b>DAWN</b> Kim home by train</span><span class="dia">◆</span>
+    <span><b>MORNING</b> Italy strike</span><span class="dia">◆</span>
+    <span><b>13:30 UTC</b> US jobs −6k lands</span><span class="dia">◆</span>
+    <span><b>14:00 UTC</b> Chess Game 9, Geneva</span><span class="dia">◆</span>
+    <span><b>14:30 UTC</b> Bolton sentencing, Maryland</span><span class="dia">◆</span>
+    <span><b>TONIGHT 20:02 UTC</b> Falcon 9 NROL-132</span>
+  </div>
+
+  <!-- CARDS 4-8 -->
+  <div class="cards">
+    <div class="card">
+      <div class="num">4</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#7fa8c9"/>
+        <rect y="26" width="196" height="14" fill="#3d6f9e"/>
+        <rect x="52" y="16" width="80" height="10" fill="#243b53"/>
+        <rect x="60" y="10" width="14" height="6" fill="#243b53"/>
+        <rect x="110" y="8" width="6" height="8" fill="#b3232a"/>
+        <g stroke="#1c1c1c" stroke-width="1.6">
+          <line x1="160" y1="22" x2="160" y2="30"/><line x1="156" y1="26" x2="164" y2="26"/>
+          <line x1="30" y1="26" x2="30" y2="34"/><line x1="26" y1="30" x2="34" y2="30"/>
+        </g>
+        <circle cx="160" cy="26" r="4" fill="#1c1c1c"/><circle cx="30" cy="30" r="4" fill="#1c1c1c"/>
+      </svg>
+      <div class="kicker">IRAN · STRAIT OF HORMUZ</div>
+      <h3>Iran says three tankers struck mines in Hormuz</h3>
+      <div class="sum">IRGC: blasts since Thu night; Reuters could not verify. Brent held near $92.</div>
+      <div class="meta"><span class="src">REUTERS · IRNA</span><span class="chip claim">CLAIM</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">5</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#dfe6ee"/>
+        <rect x="66" y="10" width="64" height="22" rx="5" fill="#b3232a"/>
+        <rect x="74" y="15" width="20" height="9" fill="#f6f0e2"/>
+        <rect x="102" y="15" width="20" height="9" fill="#f6f0e2"/>
+        <rect x="20" y="8" width="3" height="24" fill="#555"/>
+        <rect x="12" y="4" width="20" height="11" fill="#fbf7ec" stroke="#555"/>
+        <rect x="170" y="8" width="3" height="24" fill="#555"/>
+        <rect x="162" y="4" width="20" height="11" fill="#fbf7ec" stroke="#555"/>
+        <rect y="34" width="196" height="3" fill="#555"/>
+      </svg>
+      <div class="kicker">ITALY · GENERAL STRIKE</div>
+      <h3>24-hour strike cuts trains and flights across Italy</h3>
+      <div class="sum">Grassroots unions walk out; rail and air run only in protected windows.</div>
+      <div class="meta"><span class="src">TRENITALIA · ENAC</span><span class="chip confirmed">CONFIRMED</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">6</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#cfe3c0"/>
+        <polygon points="0,40 50,10 100,40" fill="#4c7a3f"/>
+        <polygon points="70,40 130,6 196,40" fill="#3c6531"/>
+        <g fill="#7a4a2b">
+          <rect x="34" y="28" width="12" height="8"/><polygon points="32,28 40,22 48,28"/>
+          <rect x="86" y="30" width="12" height="8"/><polygon points="84,30 92,24 100,30"/>
+          <rect x="140" y="28" width="12" height="8"/><polygon points="138,28 146,22 154,28"/>
+        </g>
+      </svg>
+      <div class="kicker">INDONESIA · PAPUA</div>
+      <h3>Papua unrest toll reaches 62 dead, police say</h3>
+      <div class="sum">11,111 displaced since Tuesday; Wamena worst hit with 39 dead.</div>
+      <div class="meta"><span class="src">POLRI · AP</span><span class="chip">OFFICIAL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">7</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#f3e8cf"/>
+        <polygon points="30,12 98,4 166,12" fill="#14213d"/>
+        <g fill="#14213d">
+          <rect x="38" y="14" width="7" height="18"/><rect x="58" y="14" width="7" height="18"/>
+          <rect x="78" y="14" width="7" height="18"/><rect x="98" y="14" width="7" height="18"/>
+          <rect x="118" y="14" width="7" height="18"/><rect x="138" y="14" width="7" height="18"/>
+        </g>
+        <rect x="30" y="33" width="136" height="3" fill="#14213d"/>
+        <text x="88" y="30" font-size="15" font-weight="bold" fill="#b3232a" font-family="InstrumentSans">₹</text>
+      </svg>
+      <div class="kicker">INDIA · CENTRAL BANK</div>
+      <h3>RBI lifts repo rate to 6.00% as inflation bites</h3>
+      <div class="sum">50bp hike, 5–1 vote; October CPI hit 6.1%, above the tolerance ceiling.</div>
+      <div class="meta"><span class="src">RBI · REUTERS</span><span class="chip">OFFICIAL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">8</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#f6f0e2"/>
+        <g stroke="#d9d0b8"><line x1="0" y1="10" x2="196" y2="10"/><line x1="0" y1="20" x2="196" y2="20"/><line x1="0" y1="30" x2="196" y2="30"/></g>
+        <polyline points="8,10 44,8 80,14 116,12 150,24 182,34" fill="none" stroke="#b3232a" stroke-width="3"/>
+        <polygon points="182,34 170,32 178,24" fill="#b3232a"/>
+        <text x="8" y="38" font-size="9" font-weight="bold" fill="#b3232a" font-family="InstrumentSans">KOSPI −5.01%</text>
+      </svg>
+      <div class="kicker">SOUTH KOREA · MARKETS</div>
+      <h3>KOSPI plunges 5.01% as AI rout hits chip giants</h3>
+      <div class="sum">Samsung −6.1%, SK hynix −6.3% after OpenAI revenue fears; 6-day rally ends.</div>
+      <div class="meta"><span class="src">YONHAP · KRX</span><span class="chip confirmed">CONFIRMED</span></div>
+    </div>
+  </div>
+
+  <!-- CARDS 9-13 -->
+  <div class="cards">
+    <div class="card">
+      <div class="num">9</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#f7d774"/>
+        <circle cx="34" cy="14" r="9" fill="#e8833a"/>
+        <path d="M70 38 Q84 12 98 38 Z" fill="#fbf7ec"/>
+        <path d="M96 38 Q108 18 120 38 Z" fill="#fbf7ec"/>
+        <path d="M120 38 Q130 24 140 38 Z" fill="#fbf7ec"/>
+        <rect x="162" y="6" width="6" height="26" rx="3" fill="#fbf7ec" stroke="#b3232a"/>
+        <rect x="163.5" y="10" width="3" height="20" fill="#b3232a"/>
+        <circle cx="165" cy="34" r="5" fill="#b3232a"/>
+        <rect y="38" width="196" height="2" fill="#3d6f9e"/>
+      </svg>
+      <div class="kicker">AUSTRALIA · HEATWAVE</div>
+      <h3>Western Sydney hits 40–41°C under fire bans</h3>
+      <div class="sum">City 39°C; warmest night since 2017; total fire bans across Greater Sydney.</div>
+      <div class="meta"><span class="src">BOM</span><span class="chip">OFFICIAL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">10</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#3d6f9e"/>
+        <ellipse cx="98" cy="20" rx="52" ry="11" fill="#c0392b" opacity=".9"/>
+        <ellipse cx="98" cy="20" rx="34" ry="7" fill="#e67e22"/>
+        <path d="M0 34 Q24 28 48 34 T96 34 T144 34 T196 34" fill="none" stroke="#a8cbe8" stroke-width="2.5"/>
+        <path d="M0 8 Q24 2 48 8 T96 8 T144 8 T196 8" fill="none" stroke="#a8cbe8" stroke-width="2.5"/>
+        <text x="74" y="24" font-size="10" font-weight="bold" fill="#fff" font-family="InstrumentSans">+3.6°C</text>
+      </svg>
+      <div class="kicker">PACIFIC · CLIMATE</div>
+      <h3>Record El Niño: seas 3.6°C above normal</h3>
+      <div class="sum">WMO (Thu): strongest since 1950, "off our charts"; peak due Dec–Jan.</div>
+      <div class="meta"><span class="src">WMO</span><span class="chip thu">OFFICIAL · THU 3 DEC</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">11</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#fbf7ec"/>
+        <g transform="rotate(-6 98 20)">
+          <rect x="58" y="7" width="80" height="26" rx="3" fill="#f2c14e" stroke="#14213d"/>
+          <circle cx="66" cy="13" r="3" fill="#fbf7ec" stroke="#14213d"/>
+          <text x="76" y="19" font-size="9" fill="#555" font-family="InstrumentSans">WAS $5.00</text>
+          <line x1="74" y1="16" x2="112" y2="16" stroke="#b3232a" stroke-width="1.6"/>
+          <text x="76" y="30" font-size="11" font-weight="bold" fill="#14213d" font-family="InstrumentSans">NOW $4.50</text>
+        </g>
+      </svg>
+      <div class="kicker">AUSTRALIA · COURTS</div>
+      <h3>Court: Woolworths "discounts" misled shoppers</h3>
+      <div class="sum">Federal Court finds all 12 sample "Prices Dropped" tickets misleading.</div>
+      <div class="meta"><span class="src">FEDERAL COURT · ACCC</span><span class="chip">OFFICIAL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">12</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#dfe6ee"/>
+        <rect x="44" y="4" width="2.5" height="30" fill="#555"/>
+        <rect x="46.5" y="4" width="26" height="6" fill="#74acdf"/><rect x="46.5" y="10" width="26" height="6" fill="#fff"/><rect x="46.5" y="16" width="26" height="6" fill="#74acdf"/>
+        <rect x="120" y="4" width="2.5" height="30" fill="#555"/>
+        <rect x="122.5" y="4" width="26" height="5" fill="#009739"/><rect x="122.5" y="9" width="26" height="5" fill="#fedd00"/><rect x="122.5" y="14" width="26" height="5" fill="#009739"/>
+        <rect x="0" y="35" width="196" height="3" fill="#555"/>
+        <text x="84" y="33" font-size="9" font-weight="bold" fill="#14213d" font-family="InstrumentSans">MERCOSUR</text>
+      </svg>
+      <div class="kicker">SOUTH AMERICA · MERCOSUR</div>
+      <h3>Mercosur leaders meet as Milei takes the chair</h3>
+      <div class="sum">Montevideo summit: Orsi hands the presidency to Argentina's Milei.</div>
+      <div class="meta"><span class="src">EFE · REUTERS</span><span class="chip confirmed">CONFIRMED</span></div>
+    </div>
+
+    <div class="card">
+      <div class="num">13</div>
+      <svg class="scene" viewBox="0 0 196 40" preserveAspectRatio="none">
+        <rect width="196" height="40" fill="#fbf7ec"/>
+        <rect x="24" y="8" width="30" height="26" fill="#14213d"/>
+        <rect x="34" y="13" width="10" height="16" fill="#b3232a"/>
+        <rect x="31" y="18" width="16" height="6" fill="#b3232a"/>
+        <g stroke="#d9d0b8"><line x1="70" y1="10" x2="190" y2="10"/><line x1="70" y1="20" x2="190" y2="20"/><line x1="70" y1="30" x2="190" y2="30"/></g>
+        <polyline points="74,32 104,28 134,20 164,12 186,8" fill="none" stroke="#b3232a" stroke-width="3"/>
+        <polygon points="186,8 174,8 182,16" fill="#b3232a"/>
+      </svg>
+      <div class="kicker">UNITED KINGDOM · HEALTH</div>
+      <h3>England flu admissions at record early-December high</h3>
+      <div class="sum">NHS (Thu data): 3,834 flu patients a day last week; 139 in critical care.</div>
+      <div class="meta"><span class="src">NHS ENGLAND</span><span class="chip thu">OFFICIAL · THU DATA</span></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: MAP + BRIEFS -->
+  <div class="bottom">
+    <div class="mapbox">
+      <h4>WHERE IT HAPPENED — <span>PINS 1–13</span></h4>
+      <svg viewBox="0 0 360 180">
+        <rect width="360" height="180" fill="#dcebf5"/>
+        <g fill="#b9cfa5" stroke="#7d9b6a" stroke-width="1">
+          <polygon points="12,24 40,20 55,19 70,22 85,21 95,24 100,28 102,32 115,40 125,43 120,45 110,48 106,51 104,55 100,58 99,64 96,60 91,60 86,61 83,64 83,68 86,72 90,69 93,69 92,74 97,81 101,81 97,75 88,75 75,70 70,67 66,62 63,57 58,53 56,44 50,36 40,30 28,30 18,32"/>
+          <polygon points="101,81 105,80 118,80 130,90 136,93 145,98 141,103 140,111 132,116 128,123 122,129 115,131 113,136 111,142 109,144 106,140 107,134 108,127 110,120 110,110 105,105 101,98 100,94 103,86"/>
+          <polygon points="163,75 170,59 180,54 190,53 191,56 200,58 210,59 212,59 215,62 218,68 220,75 223,78 228,79 231,78 231,80 226,85 221,92 220,100 216,110 213,116 208,123 200,125 197,122 194,112 193,102 189,91 189,86 172,85 167,82"/>
+          <polygon points="171,47 178,46 180,44 175,42 180,41 182,39 185,37 188,35 188,33 198,34 201,35 204,32 208,31 210,30 208,24 205,19 198,21 192,25 185,28 185,30 190,31 192,34 194,36 199,38 203,40 208,42 210,44 208,49 203,50 199,48 195,46 192,46 190,46 187,46 183,47 180,50 178,53 171,53"/>
+          <polygon points="175,40 177,37 175,34 177,32 180,37 181,39"/>
+          <polygon points="210,44 220,43 228,43 230,46 234,52 237,63 240,65 246,65 252,70 256,80 257,82 260,77 268,68 272,74 277,80 280,84 283,89 284,81 287,78 289,75 286,70 290,70 294,68 298,65 302,62 302,59 300,56 299,53 302,52 306,49 307,50 309,54 306,52 310,48 312,47 315,45 318,44 320,42 322,40 320,37 322,35 325,31 330,30 336,38 338,38 342,30 350,24 358,24 350,20 340,20 330,20 320,18 310,18 300,17 290,16 280,13 270,15 260,17 250,18 240,21 230,22 220,24 215,25 212,30 210,35"/>
+          <polygon points="275,85 285,96 290,89 297,86 286,96 294,98"/>
+          <polygon points="311,91 321,93 327,96 330,100 322,98 316,94 312,94"/>
+          <polygon points="293,112 294,118 295,124 298,125 304,123 310,122 312,122 315,125 318,125 320,128 325,128 330,127 333,122 333,117 331,114 329,110 326,109 323,105 322,101 322,104 321,107 319,107 316,105 315,102 313,101 310,103 306,104 302,107 298,110"/>
+          <polygon points="347,136 352,131 354,127 358,127 356,130 353,132 349,136"/>
+        </g>
+        <rect x="0" y="166" width="360" height="10" fill="#eef3f6"/>
+        <g font-family="InstrumentSans" font-weight="bold" font-size="7.5" text-anchor="middle">
+          <circle cx="103" cy="51" r="6" fill="#b3232a"/><text x="103" y="53.5" fill="#fff">1</text>
+          <circle cx="211" cy="40" r="6" fill="#b3232a"/><text x="211" y="42.5" fill="#fff">2</text>
+          <circle cx="304" cy="48" r="6" fill="#b3232a"/><text x="304" y="50.5" fill="#fff">3</text>
+          <circle cx="237" cy="64" r="6" fill="#b3232a"/><text x="237" y="66.5" fill="#fff">4</text>
+          <circle cx="193" cy="48" r="6" fill="#b3232a"/><text x="193" y="50.5" fill="#fff">5</text>
+          <circle cx="319" cy="94" r="6" fill="#b3232a"/><text x="319" y="96.5" fill="#fff">6</text>
+          <circle cx="258" cy="68" r="6" fill="#b3232a"/><text x="258" y="70.5" fill="#fff">7</text>
+          <circle cx="311" cy="57" r="6" fill="#b3232a"/><text x="311" y="59.5" fill="#fff">8</text>
+          <circle cx="331" cy="124" r="6" fill="#b3232a"/><text x="331" y="126.5" fill="#fff">9</text>
+          <circle cx="40" cy="90" r="6" fill="#b3232a"/><text x="40" y="92.5" fill="#fff">10</text>
+          <circle cx="323" cy="130" r="6" fill="#b3232a"/><text x="323" y="132.5" fill="#fff">11</text>
+          <circle cx="124" cy="125" r="6" fill="#b3232a"/><text x="124" y="127.5" fill="#fff">12</text>
+          <circle cx="180" cy="39" r="6" fill="#b3232a"/><text x="180" y="41.5" fill="#fff">13</text>
+        </g>
+      </svg>
+      <div class="mapcap">All 6 continents mapped · Pins match stories 1–13</div>
+    </div>
+
+    <div class="briefs">
+      <h4>AND ALSO — <span>STORIES 14–38</span></h4>
+      <div class="bcols">
+        <div class="bcol">
+          <div class="brief"><span class="bn">14</span> <span class="br">SUDAN</span> — UN condemns Thu-night Nyala drone hit <span class="bs">(UN)</span></div>
+          <div class="brief"><span class="bn">15</span> <span class="br">VENEZUELA</span> — González back Thu night from exile <span class="bs">(AP)</span></div>
+          <div class="brief"><span class="bn">16</span> <span class="br">CHESS</span> — Sindarov leads 5–3; Game 9 live today <span class="bs">(FIDE)</span></div>
+          <div class="brief"><span class="bn">17</span> <span class="br">PHILIPPINES</span> — Sara Duterte takes stand, day 49 <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">18</span> <span class="br">EUROPE</span> — Heat/floods cost EU €112bn in 2026 <span class="bs">(Nature, Thu)</span></div>
+          <div class="brief"><span class="bn">19</span> <span class="br">NIGERIA</span> — Wed Borno bomb kills at least nine <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">20</span> <span class="br">GERMANY</span> — Berlin summons Russian envoy Thu <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">21</span> <span class="br">RUSSIA</span> — Moscow: 918 drones downed Thu <span class="btag">CLAIM</span> <span class="bs">(Def. Min.)</span></div>
+          <div class="brief"><span class="bn">22</span> <span class="br">JAPAN</span> — Nikkei falls 2.70% to 59,944.73 <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">23</span> <span class="br">INDIA</span> — Sensex +0.52% after RBI hike <span class="bs">(BusinessLine)</span></div>
+          <div class="brief"><span class="bn">24</span> <span class="br">SOUTH ASIA</span> — India: unrest not Ganga-linked <span class="bs">(MEA)</span></div>
+          <div class="brief"><span class="bn">25</span> <span class="br">SOUTH KOREA</span> — Seoul fines 15 foreign airlines <span class="bs">(Yonhap)</span></div>
+        </div>
+        <div class="bcol">
+          <div class="brief"><span class="bn">26</span> <span class="br">EUROPE</span> — Paris widens shadow-fleet checks <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">27</span> <span class="br">AUSTRALIA</span> — Monash IVF: patient data copied <span class="bs">(ASX)</span></div>
+          <div class="brief"><span class="bn">28</span> <span class="br">SPORT</span> — Japan v Colombia, U-17 last 16 <span class="bs">(FIFA)</span></div>
+          <div class="brief"><span class="bn">29</span> <span class="br">MARKETS</span> — Bitcoin slides 3.7% to $51,551 <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">30</span> <span class="br">DIPLOMACY</span> — Rubio Wed warning; Fri meeting set <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">31</span> <span class="br">RUSSIA</span> — Five dead in Thu Sarov incident <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">32</span> <span class="br">EUROPE</span> — EU Thu finding: Meta failed on scam ads <span class="bs">(EC)</span></div>
+          <div class="brief"><span class="bn">33</span> <span class="br">SPACE</span> — Falcon 9 launches CHORUS 12:55 UTC <span class="bs">(SpaceX)</span></div>
+          <div class="brief"><span class="bn">34</span> <span class="br">AUSTRALIA</span> — Woolworths: 14m-record database hit <span class="bs">(ASX)</span></div>
+          <div class="brief"><span class="bn">35</span> <span class="br">UNITED STATES</span> — Bolton sentencing hearing opens <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">36</span> <span class="br">EUROPE</span> — Two cargo ships collide on Danube <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">37</span> <span class="br">GLOBAL</span> — IMO talks end, no carbon-price deal <span class="bs">(Reuters)</span></div>
+          <div class="brief"><span class="bn">38</span> <span class="br">AFRICA</span> — WHO: Somalia cholera at weekly high <span class="bs">(WHO)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATE CHECK -->
+  <div class="datecheck">
+    <b>DATE CHECK — NOT 4 DECEMBER, LEFT OUT:</b>
+    Buffett died 1 Dec · Kenya first oil 2 Dec · Kyiv embassy drone 2 Dec · Nepal 3,915 declared dead 3 Dec ·
+    Huang Senate hearing 3 Dec · Gaza flood death 3 Dec · Türkiye Çorum quake 3 Dec (AFAD M5.5) ·
+    Europa Clipper flyby 3 Dec · India quota bills 3 Dec · Aleutian M7.4 quake 29 Nov · Mexico M6.8 30 Nov · Myanmar bus, 24 dead, 29 Nov
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span style="flex:1">Every story above happened or was first reported on Friday 4 December 2026 (any time zone). Scenes are editorial illustrations, not photographs.</span>
+    <span class="legend" style="flex:1.15; text-align:right"><b>CONFIRMED</b> 2+ outlets · <b>OFFICIAL</b> agency/court/data · <b>CLAIM</b> one side, unverified · <b>TODAY</b> scheduled · <b>FORECAST</b> still to come</span>
+  </div>
+
 </div>
-
-<div class="regions"><div>N. AMERICA</div><div>LATIN AM.</div><div>EUROPE</div><div>MIDDLE EAST</div><div>AFRICA</div><div>S. ASIA</div><div>E. ASIA</div><div>SE ASIA / OCEANIA</div><div>C. ASIA</div><div>GLOBAL / CLIMATE</div><div>MARKETS / TECH</div></div>
-
-<div class="heroes">
-<div class="hero"><div class="art"><svg width="126" height="74" viewBox="0 0 118 92"><rect width="126" height="74" fill="#fdecea"/><polyline points="6,18 30,26 46,22 62,44 78,52 94,72 110,80" fill="none" stroke="#b91c1c" stroke-width="3"/><circle cx="110" cy="80" r="3.5" fill="#b91c1c"/><text x="8" y="14" font-family="ISans" font-size="8" fill="#7a1a1a">&#8383; price</text><text x="52" y="90" font-family="ISans" font-size="8" font-weight="bold" fill="#b91c1c">&minus;11.94%</text><path d="M92 30 l8 10 l-14 2 z" fill="#f59e0b"/><text x="84" y="24" font-family="ISans" font-size="7" fill="#7a5a12">quantum alarm</text></svg></div>
-<div><div class="kick">Markets / Tech &middot; Crypto crash</div><h2>Bitcoin plunges 12% as quantum scare spooks markets</h2><p>Bitcoin fell to $52,530 (low $50,713, weakest since Aug 2024); crypto market $1.91T, &minus;8.2%, after NSA, ONCD, CISA and 8 tech firms urged a faster post-quantum shift. Asia held up: Nikkei +1.61% to 61,610, Kospi +3.17%.</p><div class="meta"><span class="lab">REPORTED</span> Ainance, Peter Lewis briefing &middot; Fri 4 Dec</div></div></div>
-
-<div class="hero"><div class="art"><svg width="126" height="74" viewBox="0 0 118 92"><rect width="126" height="74" fill="#eaf0f7"/><rect x="34" y="30" width="50" height="34" rx="4" fill="#1e4d7a"/><rect x="44" y="40" width="30" height="14" fill="#9fc3e8"/><path d="M40 30 v-8 M59 30 v-8 M78 30 v-8 M40 64 v8 M59 64 v8 M78 64 v8" stroke="#1e4d7a" stroke-width="3"/><path d="M14 78 l22-14 M22 84 l22-14" stroke="#8a5a2b" stroke-width="5" stroke-linecap="round"/><rect x="30" y="58" width="16" height="9" rx="2" fill="#8a5a2b" transform="rotate(-32 38 62)"/><text x="30" y="90" font-family="ISans" font-size="7.5" fill="#1e4d7a">Senate Banking, Thu</text></svg></div>
-<div><div class="kick">N. America &middot; Nvidia fallout</div><h2>Senate grills Huang; subpoenas loom over chip scandal</h2><p>Thu hearing (~4h): Warren warned of prosecution; Huang conceded chips were smuggled. Committee ordered records kept since 2023, weighed board subpoenas, voted a Lutnick subpoena (Dec 17). $1.5T wiped from Nvidia value.</p><div class="meta"><span class="lab">REPORTED</span> Senate Banking Cttee, Reuters/CBS &middot; Thu 3 Dec, Fri fallout</div></div></div>
-
-<div class="hero"><div class="art"><svg width="126" height="74" viewBox="0 0 118 92"><rect width="126" height="74" fill="#fdf3e3"/><path d="M4 62 q14-10 28 0 t28 0 t28 0 t26 0" fill="none" stroke="#d97706" stroke-width="3"/><path d="M4 74 q14-10 28 0 t28 0 t28 0 t26 0" fill="none" stroke="#b91c1c" stroke-width="3"/><rect x="88" y="10" width="9" height="44" rx="4.5" fill="#fff" stroke="#b91c1c" stroke-width="2"/><rect x="90.5" y="20" width="4" height="34" fill="#b91c1c"/><circle cx="92.5" cy="58" r="8" fill="#b91c1c"/><text x="6" y="20" font-family="ISans" font-size="8" fill="#7a3a12">Pacific SST</text><text x="6" y="32" font-family="ISans" font-size="11" font-weight="bold" fill="#b91c1c">+3.6&deg;C</text><text x="6" y="90" font-family="ISans" font-size="7.5" fill="#7a3a12">strongest since 1950</text></svg></div>
-<div><div class="kick">Global / Climate &middot; Peak month begins</div><h2>Record El Ni&ntilde;o enters its peak: &ldquo;off our charts&rdquo;</h2><p>WMO: strongest El Ni&ntilde;o since 1950; Dec&ndash;Feb seas +3.6&deg;C, near-100% through Mar 2027. 49M more people face acute food insecurity by end-2027. Guterres: a &ldquo;planetary pressure cooker&rdquo;.</p><div class="meta"><span class="lab f">FORECAST</span> WMO / UNifeed, Reuters &middot; Thu 3 Dec</div></div></div>
-
-<div class="hero"><div class="art"><svg width="126" height="74" viewBox="0 0 118 92"><rect width="126" height="74" fill="#e9f5ec"/><path d="M30 12 q26 4 24 26 q-2 20-12 30 q-16-6-18-26 q-2-20 6-30z" fill="#2e7d32" opacity=".85"/><path d="M66 20 q22 2 20 20 q-2 16-10 24 q-14-4-16-20 q-2-16 6-24z" fill="#66bb6a" opacity=".9"/><path d="M38 78 q10-8 20 0 q10 8 20 0" fill="none" stroke="#1e4d7a" stroke-width="4" stroke-linecap="round"/><text x="8" y="90" font-family="ISans" font-size="7.5" fill="#1b5e20">Montevideo, Fri 4 Dec</text></svg></div>
-<div><div class="kick">Latin America &middot; Mercosur summit</div><h2>Mercosur leaders meet as bloc strains over solo deals</h2><p>69th summit, Montevideo, Friday: Orsi hands the pro tempore presidency to Milei. Lula presses joint negotiating as Argentina and Uruguay chase solo deals; Brazil eyes its own Canada deal. First Mercosur&ndash;EU Trade Council met Thu.</p><div class="meta"><span class="lab s">SCHEDULED</span> EFE/Clar&iacute;n, Reuters &middot; Fri 4 Dec</div></div></div>
-</div>
-
-<div class="sect"><span>The day in twelve stories</span><span>Numbered pins match the map below</span></div>
-<div class="cards">
-
-<div class="card"><div class="num">1</div><div class="chip">THU 3 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><rect x="6" y="8" width="22" height="20" fill="#8a94a6"/><rect x="10" y="12" width="5" height="5" fill="#f7f2e7"/><rect x="19" y="12" width="5" height="5" fill="#f7f2e7"/><path d="M17 8 l3-6 M17 8 l-4-5" stroke="#b91c1c" stroke-width="2"/></svg><h3>Kyiv mall hit in third straight daytime raid</h3><p>Oasis mall, Obolon, struck before 09:00 Thu: 4 dead at mall, 5th death in capital, 23&ndash;26 wounded. Weapon disputed: &ldquo;missile&rdquo; vs &ldquo;drones&rdquo;.</p><div class="meta"><span class="lab">REPORTED</span> AP / Al Jazeera &middot; Europe</div></div></div>
-
-<div class="card"><div class="num">2</div><div class="chip">THU 3 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M6 26 L17 8 L28 26 Z" fill="#5a6b4f"/><rect x="15" y="18" width="4" height="8" fill="#33402a"/><circle cx="27" cy="7" r="3" fill="#f59e0b"/></svg><h3>500 Gaza force troops to Rafah within 60 days</h3><p>Gen. Jeffers: up to 500 ISF troops, temporary base, &ldquo;purely military&rdquo; tasks. Morocco, Kosovo, Albania signed; no US troops.</p><div class="meta"><span class="lab">REPORTED</span> Reuters / Xinhua &middot; Middle East</div></div></div>
-
-<div class="card"><div class="num">3</div><div class="chip">TUE&ndash;THU</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M5 26 L17 10 L29 26 Z" fill="#7a8ba0"/><path d="M8 4 l-2 5 M16 3 l-2 5 M24 4 l-2 5" stroke="#1e4d7a" stroke-width="2"/><path d="M3 28 q7-3 14 0 t14 0" stroke="#1e4d7a" fill="none" stroke-width="2"/></svg><h3>Gaza storm floods 20,000 tents</h3><p>2,000 buildings at risk; 1.36M people in tents; winter response 35% funded. Meningitis cases 5&ndash;10&times; pre-crisis; baby died of cold (MSF).</p><div class="meta"><span class="lab c">CLAIM</span> Al Jazeera, CARE &middot; Middle East</div></div></div>
-
-<div class="card"><div class="num">4</div><div class="chip">THU 3 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M4 10 L17 4 L30 10 Z" fill="#b45309"/><path d="M7 12 v12 M13 12 v12 M21 12 v12 M27 12 v12" stroke="#b45309" stroke-width="2.4"/><rect x="4" y="24" width="26" height="3" fill="#b45309"/></svg><h3>India passes bills to expand parliament to 850</h3><p>Rajya Sabha 177&ndash;65: 132nd Amendment + delimitation bills. Lok Sabha ceiling 550&rarr;850; 33% women&rsquo;s quota aimed at 2029. Needs state ratification.</p><div class="meta"><span class="lab">REPORTED</span> Hindu BusinessLine &middot; S. Asia</div></div></div>
-
-<div class="card"><div class="num">5</div><div class="chip fri">FRI 4 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><circle cx="17" cy="15" r="11" fill="none" stroke="#2e7d32" stroke-width="2.4"/><text x="17" y="19" text-anchor="middle" font-size="11" fill="#2e7d32">&#8377;</text></svg><h3>India rate decision: hike to 5.75% expected</h3><p>RBI decides Fri 04:30 UTC. Consensus 25bp rise from 5.50% (31/42 Bloomberg); 50bp camp at SBI/Nomura. Inflation 6.09%, GDP +7.9%.</p><div class="meta"><span class="lab f">FORECAST</span> Bloomberg / Reuters polls &middot; S. Asia</div></div></div>
-
-<div class="card"><div class="num">6</div><div class="chip fri">FRI 4 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><rect x="5" y="16" width="6" height="10" fill="#1e4d7a"/><rect x="14" y="10" width="6" height="16" fill="#1e4d7a"/><rect x="23" y="19" width="6" height="7" fill="#9fc3e8"/><path d="M4 8 L28 5" stroke="#b91c1c" stroke-width="2"/></svg><h3>US jobs report: +90k payrolls expected</h3><p>Nov payrolls due Fri 13:30 UTC: +90k expected vs Oct +165k; unemployment 4.1%. ADP printed +76k on Wed.</p><div class="meta"><span class="lab f">FORECAST</span> Morningstar / Newsquawk &middot; N. America</div></div></div>
-
-<div class="card"><div class="num">7</div><div class="chip">WED&ndash;THU</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M17 3 q6 8 3 14 q-2 4-6 3 q3-3 1-7 q-3 3-4 7 q-4-6 6-17z" fill="#d97706"/><path d="M10 24 q7 4 14 0" stroke="#7a3a12" fill="none" stroke-width="2"/></svg><h3>Papua death toll disputed: 10, 17, 38 or 53?</h3><p>Violence Wed after 1 Dec independence-anniversary protests. Reuters: 10 dead; AP: 17; Amnesty: govt 38, local media 53; 9,172 displaced.</p><div class="meta"><span class="lab c">CLAIM</span> Reuters / AP / Amnesty &middot; SE Asia</div></div></div>
-
-<div class="card"><div class="num">8</div><div class="chip">THU 3 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M2 26 L13 8 L20 16 L26 9 L32 26 Z" fill="#5a7a8c"/><path d="M10 12 l3-4 3 4" fill="#fff"/><path d="M3 28 q7-3 14 0 t14 0" stroke="#1e4d7a" fill="none" stroke-width="2"/></svg><h3>Nepal declares 3,915 flood missing dead; toll 5,366</h3><p>Missing from 26 Aug Bhotekoshi floods declared dead (623 foreigners, 19 countries). China: 43 dead, 519 missing.</p><div class="meta"><span class="lab">REPORTED</span> AFP / NDRRMA &middot; S. Asia</div></div></div>
-
-<div class="card"><div class="num">9</div><div class="chip">TUE&ndash;THU</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><rect x="4" y="10" width="20" height="10" rx="3" fill="#b91c1c"/><rect x="7" y="13" width="4" height="4" fill="#fff"/><rect x="13" y="13" width="4" height="4" fill="#fff"/><path d="M24 15 h6 M6 24 h24" stroke="#333" stroke-width="2"/></svg><h3>Xi&ndash;Kim summit ends; Kim trains home</h3><p>First Kim state visit since 1982: Tue pledges &ldquo;most special, sincere and durable&rdquo;; Thu Tianjin tour, then train home. Denuclearization omitted.</p><div class="meta"><span class="lab">REPORTED</span> KCNA / Yonhap &middot; E. Asia</div></div></div>
-
-<div class="card"><div class="num">10</div><div class="chip">WED 2 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M5 14 h24 q-2 10-12 10 q-10 0-12-10z" fill="#a16207"/><path d="M12 10 q2-3 0-6 M20 10 q2-3 0-6" stroke="#a16207" fill="none" stroke-width="2"/></svg><h3>UAE quits Sudan Quad as famine &ldquo;flashes red&rdquo;</h3><p>Rubio urges truce leverage. Guterres: 19M+ in Sudan face acute food insecurity; $2.8B gap across Sudan, South Sudan, Somalia.</p><div class="meta"><span class="lab">REPORTED</span> Reuters / AP &middot; Africa</div></div></div>
-
-<div class="card"><div class="num">11</div><div class="chip">SAT 5 DEC</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><path d="M17 4 v14 M10 26 h14" stroke="#333" stroke-width="2.4"/><path d="M17 8 q8 2 7 9" fill="none" stroke="#333" stroke-width="2.4"/></svg><h3>Fort Hood firing squad set for Saturday</h3><p>Hasan execution Sat 13:00 CT &mdash; first US military execution since 1961. 10th Circuit lifted stay Wed; ACLU emergency SCOTUS plea pending Fri.</p><div class="meta"><span class="lab s">SCHEDULED</span> AP &middot; N. America</div></div></div>
-
-<div class="card"><div class="num">12</div><div class="chip">WED&ndash;THU</div><div class="body"><svg class="ic" width="34" height="30" viewBox="0 0 34 30"><rect x="7" y="4" width="20" height="24" fill="#fff" stroke="#333" stroke-width="1.6"/><path d="M11 10 h12 M11 15 h12 M11 20 h8" stroke="#333" stroke-width="1.6"/></svg><h3>Epstein files bill reaches Trump&rsquo;s desk</h3><p>Senate unanimous consent Wed after House 419&ndash;4 Tue. Sign or veto unknown Friday; DOJ calls the bill flawed.</p><div class="meta"><span class="lab">REPORTED</span> AP / BBC &middot; N. America</div></div></div>
-
-</div>
-
-<div class="lower">
-<div class="mapbox"><div class="t">Where it happened &mdash; pins 1&ndash;12</div>
-<svg width="303" height="170" viewBox="0 0 378 212" style="display:block;margin:0 auto">
-<rect width="378" height="212" fill="#dfeaf2"/>
-<path d="M14 40 q10-18 34-22 q30-5 48 6 q12 8 8 20 q-3 9-14 11 l6 10 q-8 8-18 6 l-4 12 q-10 2-16-6 q-16 2-26-6 q-14-10-18-31z" fill="#cfe0b8" stroke="#9db884"/>
-<path d="M64 108 q16-8 28 4 q10 10 6 28 q-3 18-12 34 q-5 10-12 4 q-9-16-11-34 q-2-22 1-36z" fill="#b8d49a" stroke="#9db884"/>
-<path d="M168 34 q14-12 30-8 q12 3 12 13 q0 9-11 12 q-12 3-24-2 q-10-5-7-15z" fill="#cfe0b8" stroke="#9db884"/>
-<path d="M174 62 q20-10 38-2 q14 7 12 24 q-2 20-13 38 q-8 14-18 8 q-12-10-16-28 q-5-22-3-40z" fill="#e8d9a8" stroke="#c9b978"/>
-<path d="M210 30 q44-14 88-6 q30 5 38 18 q6 12-6 22 q-14 11-34 10 l-4 14 q-12 4-22-4 q-4 10-14 14 q-8-8-10-18 q-18-2-28-12 q-12-12-10-26 q1-8 2-12z" fill="#cfe0b8" stroke="#9db884"/>
-<path d="M252 96 q12-6 22 2 q8 7 2 16 q-8 8-18 4 q-9-5-8-14 q0-5 2-8z" fill="#b8d49a" stroke="#9db884"/>
-<path d="M312 140 q18-8 32 2 q10 8 4 20 q-8 12-24 10 q-16-2-20-14 q-3-11 8-18z" fill="#e8d9a8" stroke="#c9b978"/>
-<g font-family="ISans" font-size="8.5" font-weight="bold" text-anchor="middle">
-<circle cx="200" cy="44" r="7.5" fill="#b91c1c"/><text x="200" y="47.5" fill="#fff">1</text>
-<circle cx="219" cy="63" r="7.5" fill="#b91c1c"/><text x="219" y="66.5" fill="#fff">2</text>
-<circle cx="232" cy="70" r="7.5" fill="#1e4d7a"/><text x="232" y="73.5" fill="#fff">3</text>
-<circle cx="260" cy="70" r="7.5" fill="#b91c1c"/><text x="260" y="73.5" fill="#fff">4</text>
-<circle cx="272" cy="80" r="7.5" fill="#1e4d7a"/><text x="272" y="83.5" fill="#fff">5</text>
-<circle cx="56" cy="52" r="7.5" fill="#b91c1c"/><text x="56" y="55.5" fill="#fff">6</text>
-<circle cx="326" cy="128" r="7.5" fill="#b91c1c"/><text x="326" y="131.5" fill="#fff">7</text>
-<circle cx="266" cy="58" r="7.5" fill="#1e4d7a"/><text x="266" y="61.5" fill="#fff">8</text>
-<circle cx="304" cy="52" r="7.5" fill="#b91c1c"/><text x="304" y="55.5" fill="#fff">9</text>
-<circle cx="203" cy="88" r="7.5" fill="#b91c1c"/><text x="203" y="91.5" fill="#fff">10</text>
-<circle cx="46" cy="68" r="7.5" fill="#7a5a12"/><text x="46" y="71.5" fill="#fff">11</text>
-<circle cx="78" cy="44" r="7.5" fill="#1e4d7a"/><text x="78" y="47.5" fill="#fff">12</text>
-</g>
-<g font-family="ISans" font-size="7" fill="#4a4438">
-<text x="180" y="24">EUROPE</text><text x="186" y="140">AFRICA</text><text x="282" y="24">ASIA</text>
-<text x="16" y="100">AMERICAS</text><text x="308" y="186">OCEANIA</text>
-</g>
-<text x="8" y="206" font-family="ISans" font-size="7" fill="#4a4438">Heroes: markets (global) &middot; Washington &middot; Pacific &middot; Montevideo</text>
-</svg></div>
-
-<div class="briefs"><div class="t">Briefs &mdash; 32 more stories, each sourced</div><div class="bcols">
-<div class="bcol">
-<div class="brief"><b>TURKEY</b> M5.5 quake, Corum; felt in Ankara, no casualties <i>AFAD Thu</i></div>
-<div class="brief"><b>CHESS</b> Sindarov leads Gukesh 5&ndash;3; Game 9 Fri, Geneva <i>Chess.com</i></div>
-<div class="brief"><b>YAMAL</b> hamstring, out to Jan; misses Man City UCL <i>Barca Thu</i></div>
-<div class="brief"><b>NORWAY</b> Nobel chair Frydnes dropped, 1st in 125 yrs <i>BBC Wed</i></div>
-<div class="brief"><b>AUSTRALIA</b> coal mine to 2045 OK; Flinders fire 17,000ha <i>AAP Thu</i></div>
-<div class="brief"><b>JOE LOUIS</b> posthumous pardon, tax offenses <i>Proclamation Wed</i></div>
-<div class="brief"><b>CHI MCBRIDE</b> Hawaii Five-0 actor dies at 65, LA <i>TMZ Wed</i></div>
-<div class="brief"><b>PARDONS</b> Trump signs 63 pardons/commutations <i>White House Thu</i></div>
-<div class="brief"><b>AR-15</b> SCOTUS skeptical of state bans <i>NPR Wed</i></div>
-<div class="brief"><b>BAAJA</b> House passes permitting 249&ndash;176 <i>Wed</i></div>
-<div class="brief"><b>ORANGE CO.</b> strips John Wayne airport name 3&ndash;2 <i>Tue</i></div>
-<div class="brief"><b>UNHCR</b> record $1.587B pledged, 22% of appeal <i>EEPA Tue</i></div>
-<div class="brief"><b>SUDAN AID</b> US withholds non-humanitarian aid <i>EEPA Thu</i></div>
-<div class="brief"><b>ALEUTIAN</b> M5.7 near Adak Thu, no tsunami <i>USGS Thu</i></div>
-<div class="brief"><b>CHINA</b> crackdown on &ldquo;bossy CEO&rdquo; microdramas <i>BBC Thu</i></div>
-<div class="brief"><b>KENTUCKY</b> stuns No. 2 Virginia <i>First Feed Thu</i></div>
-</div>
-<div class="bcol">
-<div class="brief"><b>ADB</b> $350M Bangladesh education package <i>Jagran Fri</i></div>
-<div class="brief"><b>SWEDEN&ndash;INDIA</b> partnership to continue <i>Jagran Fri</i></div>
-<div class="brief"><b>KATHMANDU</b> 2040 valley vision launched <i>Jagran Fri</i></div>
-<div class="brief"><b>CAT 2026</b> provisional answer key out Fri <i>Jagran Fri</i></div>
-<div class="brief"><b>NARANG</b> confirmed next IOA president <i>Jagran Fri</i></div>
-<div class="brief"><b>ABHISHEK</b> standout cricket display <i>Jagran Fri</i></div>
-<div class="brief"><b>GERMAN EV</b> pure EVs pass hybrids in Nov <i>News World Fri</i></div>
-<div class="brief"><b>UK ASYLUM</b> rules may cost ~&pound;1B/10yrs <i>News World Fri</i></div>
-<div class="brief"><b>KOREA EV</b> 2M units by 2030, 90% core parts <i>News World Fri</i></div>
-<div class="brief"><b>RIEMANN</b> AI proof claim; prize question <i>CLAIM Fri</i></div>
-<div class="brief"><b>RUSSIA</b> summons French/British envoys <i>News World Wed</i></div>
-<div class="brief"><b>ECUADOR</b> IACHR condemns journalist murder <i>Wed</i></div>
-<div class="brief"><b>KENYA</b> court OKs IEBC chair case; Ruto defends <i>Fri</i></div>
-<div class="brief"><b>NOLAN WELLS</b> family urges Congress probe <i>Fri</i></div>
-<div class="brief"><b>S&amp;P 500</b> 7,405.79 +0.06%; Dow +0.6% <i>Ainance Thu</i></div>
-<div class="brief"><b>GOLD</b> security stocks lifted on quantum push <i>Ainance Thu</i></div>
-</div></div></div>
-</div>
-
-<div class="dc"><div class="t">DATE<br>CHECK</div><p><b>Not Friday &mdash; demoted:</b> Aleutian &ldquo;7.5 + tsunami&rdquo; = <b>Sun 29 Nov</b> (Thu was M5.7, no tsunami) &middot; Mexico M6.8 = <b>Mon 30 Nov</b> &middot; Myanmar bus 24 dead = <b>Sun 29 Nov</b> &middot; Kyiv, Gaza 500, India bills, Turkey 5.5, Nepal toll, El Ni&ntilde;o warning, Huang hearing = <b>Thu 3 Dec</b> &middot; Xi&ndash;Kim summit = <b>Tue 1 Dec</b> &middot; UAE Quad exit = <b>Wed 2 Dec</b> &middot; Papua clashes = <b>Wed 2 Dec</b> &middot; Buffett death = <b>Tue 1 Dec</b>. Heroes above are Friday developments only.</p></div>
-
-<div class="foot"><span>Friday 4 December 2026 &middot; 48 stories: 4 heroes + 12 cards + 32 briefs &middot; 11 regions</span><span>Labels: REPORTED / CLAIM / FORECAST / SCHEDULED &middot; Sources as printed</span></div>
-
-</div></body></html>
+</body>
+</html>

@@ -1,19 +1,22 @@
-// Render entry.png (1024x1024) from page.html using headless Chromium.
-// The serif/sans fonts come from the canvas-design skill pack; they are
-// copied next to the page for the screenshot and deleted right after,
-// so no third-party font files ship inside this repository.
-import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, rmSync } from "node:fs";
+// render.mjs — build entry.png from page.html (build-time only; not run by the grader).
+//
+// Stages the canvas-design fonts next to page.html, screenshots the page at
+// 1024x1024 with headless Chromium, writes entry.png beside this script, then
+// removes the staged fonts so no font files ship in the repo.
+
+import { spawnSync } from "node:child_process";
+import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { homedir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const fontSource = process.env.FONTS_DIR
-  ?? join(process.env.HOME, "workspace/custom-skills/canvas-design/canvas-fonts");
-const chromeBin = process.env.CHROME_BIN
-  ?? join(process.env.HOME, ".cache/ms-playwright/chromium-1255/chrome-linux64/chrome");
+const fontPack = join(homedir(), "workspace/custom-skills/canvas-design/canvas-fonts");
+const stagedDir = join(here, "fonts");
+const pagePath = join(here, "page.html");
+const outPath = join(here, "entry.png");
 
-const fontFiles = [
+const FONTS = [
   "Gloock-Regular.ttf",
   "Lora-Regular.ttf",
   "Lora-Bold.ttf",
@@ -22,27 +25,46 @@ const fontFiles = [
   "InstrumentSans-Bold.ttf",
 ];
 
-const staged = join(here, "fonts");
-mkdirSync(staged, { recursive: true });
-for (const name of fontFiles) cpSync(join(fontSource, name), join(staged, name));
+const chromeBin =
+  process.env.CHROME_BIN ??
+  join(homedir(), ".cache/ms-playwright/chromium-1255/chrome-linux64/chrome");
 
+if (!existsSync(chromeBin)) {
+  console.error(`Chromium not found at ${chromeBin} (set CHROME_BIN to override)`);
+  process.exit(1);
+}
+
+mkdirSync(stagedDir, { recursive: true });
 try {
-  execFileSync(chromeBin, [
-    "--headless=new",
-    "--disable-gpu",
-    "--no-sandbox",
-    "--hide-scrollbars",
-    "--force-device-scale-factor=1",
-    "--window-size=1024,1024",
-    "--virtual-time-budget=4000",
-    `--screenshot=${join(here, "entry.png")}`,
-    `file://${join(here, "page.html")}`,
-  ], { stdio: "inherit" });
-} finally {
-  rmSync(staged, { recursive: true, force: true });
-}
+  for (const font of FONTS) {
+    copyFileSync(join(fontPack, font), join(stagedDir, font));
+  }
 
-if (!existsSync(join(here, "entry.png"))) {
-  throw new Error("Chromium produced no entry.png");
+  const result = spawnSync(
+    chromeBin,
+    [
+      "--headless=new",
+      "--disable-gpu",
+      "--no-sandbox",
+      "--hide-scrollbars",
+      "--force-device-scale-factor=1",
+      "--window-size=1024,1024",
+      `--screenshot=${outPath}`,
+      `file://${pagePath}`,
+    ],
+    { stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" },
+  );
+
+  if (result.status !== 0) {
+    const firstLine = (result.stderr ?? "").split("\n").find((l) => l.trim()) ?? "unknown error";
+    console.error(`Chromium failed: ${firstLine}`);
+    process.exit(1);
+  }
+  if (!existsSync(outPath)) {
+    console.error(`Chromium exited cleanly but ${outPath} was not written`);
+    process.exit(1);
+  }
+  console.log(`Wrote ${outPath}`);
+} finally {
+  rmSync(stagedDir, { recursive: true, force: true });
 }
-console.log("entry.png rendered at 1024x1024");
